@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Advanced Finance Tracker</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f3f5f9;
+margin:0;
+}
+
+header{
+background:#1f4db8;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+border-radius:12px;
+padding:20px;
+margin-bottom:20px;
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+input,select,button{
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+margin:5px;
+}
+
+button{
+background:#1f4db8;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid #ddd;
+}
+
+.grid{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.box{
+flex:1;
+background:#eef3ff;
+padding:15px;
+border-radius:10px;
+text-align:center;
+}
+
+/* Dark Mode */
+.dark{
+background:#111;
+color:white;
+}
+
+.dark .card{
+background:#222;
+color:white;
+}
+</style>
+
+</head>
+
+<body id="body">
+
+<header>
+<h1>📊 Advanced Financial Tracker</h1>
+</header>
+
+<div class="container">
+
+<!-- Add Transaction -->
+<div class="card">
+<h3>Add Transaction</h3>
+
+<input id="desc" placeholder="Description">
+
+<input id="amt"
+type="number"
+placeholder="Amount">
+
+<select id="cat">
+<option>Food</option>
+<option>Travel</option>
+<option>Bills</option>
+<option>Shopping</option>
+<option>Salary</option>
+</select>
+
+<select id="type">
+<option>Income</option>
+<option>Expense</option>
+</select>
+
+<button onclick="add()">Add</button>
+<button onclick="toggleDark()">Dark Mode</button>
+</div>
+
+<!-- Dashboard -->
+<div class="card grid">
+<div class="box">
+<h2 id="inc">₹0</h2>
+<p>Total Income</p>
+</div>
+
+<div class="box">
+<h2 id="exp">₹0</h2>
+<p>Total Expense</p>
+</div>
+
+<div class="box">
+<h2 id="bal">₹0</h2>
+<p>Balance</p>
+</div>
+</div>
+
+<!-- Budget -->
+<div class="card">
+<h3>Monthly Budget</h3>
+
+<input id="budget"
+type="number"
+placeholder="Set Budget">
+
+<button onclick="setBudget()">
+Save Budget
+</button>
+
+<p id="budgetText">
+No budget set
+</p>
+</div>
+
+<!-- Transactions Table -->
+<div class="card">
+<h3>Transactions</h3>
+
+<table>
+<thead>
+<tr>
+<th>Description</th>
+<th>Category</th>
+<th>Type</th>
+<th>Amount</th>
+</tr>
+</thead>
+
+<tbody id="tbl"></tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+
+let income = 0;
+let expense = 0;
+
+function add(){
+
+let d = desc.value;
+let a = parseFloat(amt.value);
+let c = cat.value;
+let t = type.value;
+
+if(!d || !a){
+alert("Fill all fields");
+return;
+}
+
+tbl.innerHTML += `
+<tr>
+<td>${d}</td>
+<td>${c}</td>
+<td>${t}</td>
+<td>₹${a}</td>
+</tr>
+`;
+
+if(t=="Income"){
+income += a;
+}
+else{
+expense += a;
+}
+
+inc.innerText = "₹" + income;
+exp.innerText = "₹" + expense;
+bal.innerText = "₹" + (income - expense);
+
+desc.value = "";
+amt.value = "";
+}
+
+function setBudget(){
+
+let b = budget.value;
+
+budgetText.innerText =
+"Monthly Budget: ₹" + b;
+}
+
+function toggleDark(){
+
+document
+.getElementById('body')
+.classList
+.toggle('dark');
+}
+
+</script>
+
+</body>
+</html>
